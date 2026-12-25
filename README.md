@@ -10,6 +10,7 @@ The game is an early prototype and changes often. This page holds its downloads 
 - [Your first minutes](#your-first-minutes)
 - [Playing together](#playing-together)
 - [Running a dedicated server](#running-a-dedicated-server)
+- [Cheats](#cheats)
 - [New versions and your saves](#new-versions-and-your-saves)
 - [When something goes wrong](#when-something-goes-wrong)
 
@@ -207,7 +208,18 @@ Anything after `Server.cmd` or `server.sh` is passed to the server. The scripts 
 | `--bots N` | Bot teammates who dig alongside the players (default 0) |
 | `--max-players N` | The most players at once (default 8) |
 | `--listen ADDRESS` | Listen on one address only, for example your Tailscale address, so the port is not open on other networks |
-| `--trust NAME` | A player who may use the cheat console (repeat for each; see below) |
+| `--trust NAME` | A player who may use the cheat console (repeat for each; see below). The `DEEPSIFT_TRUST` environment variable takes names separated by commas |
+| `--host PORT` | The TCP port to listen on (default 7777; 0 picks a free port) |
+| `--require-password` | Refuse to start unless a password is set. The scripts pass it |
+| `--upnp` | Ask the router to open the port for an hour at a time, renewed while the server runs and removed when it stops, then say whether friends can reach it. A failure never stops the server |
+| `--grid small` or `--grid full` | The pile: small is a 48 by 24 by 48 pile, full the whole Heap (default full) |
+| `--pace ID` | The pace of a new world: `unhurried`, `standard` or `brisk` (default standard). A loaded world keeps its own |
+| `--chutes N` | Deposit chutes in the hall, 1 to 4 (default 1 for small, 4 for full) |
+| `--content DIR` | The content folder (default: found beside the server) |
+| `--webhook URL` | Post JSON to this address (a Discord webhook works) when the server starts, is ready or stops, when someone joins or leaves, and for a daily ledger |
+| `--webhook-events LIST` | Which of those to post, separated by commas: `started,ready,stopping,joined,left,ledger` (default all) |
+| `--status-file PATH` | Write the name, version, players online and uptime to that file as JSON every 10 seconds |
+| `--record PATH` or `--record off` | Where the run's rate curve goes; `off` for none |
 | `--help` | Lists every option |
 
 For example, a server with two bots that only listens on its Tailscale address:
@@ -222,10 +234,21 @@ While it runs, the server's window takes these commands:
 
 | Command | What it does |
 |---|---|
+| `help` | Lists these commands. A line the console does not know gets the same list |
+| `players` | Lists who is online |
+| `say MESSAGE` | Announces the message to everyone as "Server" (at most 200 characters) |
+| `kick NAME` | Throws that player out. The hall is told they left |
+| `release NAME` | Frees an offline player's name, so the next player who joins under it takes that player over. Refused while the player is online |
+| `withdraw` | Withdraws the vote that is open, if there is one |
+| `save` | Saves the world now |
+| `backup` | Saves the world, then makes a backup of it now |
+| `backups` | Lists the backups by kind and name, and says how to restore one |
+| `restore KIND/NAME` | Restores that backup. The world in play is saved and copied to `backups\before-restore` first, and every player is sent the restored world. A bare `NAME` is enough when only one kind has it. To undo a restore, restore the newest before-restore copy |
+| `stop` | Says goodbye to the players, saves and stops, as Ctrl+C does |
 | `trust NAME` | Lets the player with that display name use the in-game cheat console |
 | `untrust NAME` | Takes it away |
 | `trusted` | Lists the trusted players |
-| `cheat NAME [ARGS]` | Runs a cheat as the host. `cheat help` lists them |
+| `cheat NAME [ARGS]` | Runs a cheat as the host. `cheat help` lists them, and so does [Cheats](#cheats) below |
 
 Trusted names are kept in `trusted.txt` in the save folder, so they survive a restart. A name is tied to the first player who joins under it, so trust names only on a server with a password, or have that player join before you trust them.
 
@@ -245,6 +268,87 @@ When a new version comes out:
 4. Start the new one the same way.
 
 Players must update their game too, or the server refuses them. Keep the old folder until the new one has run for a while; it is your way back.
+
+## Cheats
+
+Cheats are for looking around and for testing. A world where any cheat has worked is marked as cheated for good, and the mark is saved with it.
+
+There are two places to type one:
+
+| Where | How | Who |
+|---|---|---|
+| The game's cheat console | The grave key (`` ` ``, left of 1) opens it. Type the cheat and press Enter. Tab completes, Up and Down recall, Esc closes | The host, and players the host trusts |
+| A dedicated server's console | Put `cheat` in front: `cheat coins 10k` | Whoever sits at the server |
+
+Amounts take short forms such as `10k` and `2.5m`. Every player's copy of the world gets the cheat. Cheats that put something in your hands or move you, such as `curio`, `key`, `down` and `up`, need a player, so run those from the game. This list is for version 0.38.3; `help` in either console lists the cheats of the version you run.
+
+### Any layer
+
+| Cheat | What it does |
+|---|---|
+| `coins N` | Adds N coins to the purse |
+| `speed N` | Runs the world's clock N times as fast, 0.25 to 20 |
+| `help` | Lists the cheats |
+
+### The Heap
+
+| Cheat | What it does |
+|---|---|
+| `buy H12`, `buy upto H24`, `buy all` | Buys nodes and what they require, free |
+| `dig N` | Sets the pile to N percent dug |
+| `curio ID`, `curio next` | Puts a whole curio into your hands |
+| `key NAME` | Puts a hidden key into your hands: `brass`, `iron`, `silver`, `bone` or `clerks`. `key NAME open` puts it in its chest |
+| `home` | Puts every set's missing pieces into their cases, so every set is home |
+
+### The Sorting Floor
+
+| Cheat | What it does |
+|---|---|
+| `down` | Climbs down to the Sorting Floor, hatch or no hatch |
+| `up` | Climbs back up to the Intake Hall |
+| `blueprint` | Buys the Blueprint free and stands its whole line up on the Sorting Floor |
+| `tree N` | Owns the first N nodes of the Machines tree, free, research included. `tree` alone owns all 80 |
+| `stoke` | Stokes every boiler on the Sorting Floor |
+| `jam`, `jam ID` | Jams the first line machine that is not jammed, or machine ID |
+| `worked SHARE` | Sets the bank worked to a share of it, 0 to 1 (`0.45` or `45%`), to see the mid and deep bands |
+| `sifted N` | Sets the items sifted in the run. `sifted` alone sets 10m |
+| `flag` | Puts one set piece and one oddment into the bench's trays, as if the Sifters had flagged them |
+| `fragment` | Puts one Map Fragment into the bench's trays. Refused when seven are in the world |
+| `door` | Pins all seven Map Fragments, so the map shows the door in the Annex's south wall |
+| `returnset` | Puts the first set not yet Returned into its case in the Claims Annex, whole and in order |
+| `archivefile` | The Archive machine files the queue's next piece into the Annex now |
+| `research` | Finishes the research at the Research Desk now. Refused when the desk is idle |
+| `night HOURS` | Runs that many hours of night through the floor at once, so the morning card comes up. `night` alone runs 8; at most 168 |
+| `grit N` | Adds N Grit to the group's balance. `grit` alone adds 100 |
+| `resift` | Does the Resift now, with no vote and no minimum |
+
+### The Mine
+
+| Cheat | What it does |
+|---|---|
+| `bundle mine` | The Mine's door in century 1: the Sorting Floor's spare coins, nothing bought, level 1 empty. Everyone online goes below |
+| `bundle third` | A world in the Mine's third century: its coins, parts, kept nodes and crews, level 1 empty, no Core Samples yet. Everyone online goes below |
+| `below NAME` | Sends one online player to the Mine's Landing, level 1: a late joiner, or one who climbed back up |
+| `levels N` | Opens the Undercroft's levels 1 to N of the century, 1 to 5 |
+| `parts N` | Gives the Mine N parts |
+| `doors home` | Brings every expedition home at once |
+| `research done` | Ends every timer at the Undercroft's research desks and starts the queue's next |
+| `surfaced N` | Adds N items to the Mine's items surfaced, so the run's items rise by N |
+| `collapse` | The Collapse now, with no vote and no minimum |
+| `century N` | Collapses until the Undercroft is in century N, 1 to 3 |
+| `samples N` | Gives the group N Core Samples |
+| `seismograph N` | Sets the Seismograph's shelf to N pieces, 0 to 5 |
+
+### Only in the game's console
+
+These move your own view, so a server's console does not take them.
+
+| Cheat | What it does |
+|---|---|
+| `noclip` | Fly through the pile and the walls, Space up and Ctrl down. Type it again to stop |
+| `tp chute`, `tp desk`, `tp archive`, `tp peak` | Go to that spot in the Intake Hall. Refused on the Sorting Floor |
+| `tp bench`, `tp annex`, `tp map`, `tp research`, `tp bank`, `tp ladder` | Go to that spot on the Sorting Floor. Refused in the hall |
+| `tp yard`, `tp hall` | Down to the Sorting Floor or up to the hall, as `down` and `up` do |
 
 ## New versions and your saves
 
