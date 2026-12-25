@@ -280,64 +280,66 @@ There are two places to type one:
 | The game's cheat console | The grave key (`` ` ``, left of 1) opens it. Type the cheat and press Enter. Tab completes, Up and Down recall, Esc closes | The host, and players the host trusts |
 | A dedicated server's console | Put `cheat` in front: `cheat coins 10k` | Whoever sits at the server |
 
-Amounts take short forms such as `10k` and `2.5m`. Every player's copy of the world gets the cheat. Cheats that put something in your hands or move you, such as `curio`, `key`, `down` and `up`, need a player, so run those from the game. This list is for version 0.38.3; `help` in either console lists the cheats of the version you run.
+Amounts take short forms such as `10k` and `2.5m`. Every player's copy of the world gets the cheat. Cheats that put something in your hands or move you, such as `curio`, `key`, `down` and `up`, need a player, so run those from the game. The tables below are the newest version's own help text; `help` in either console lists the cheats of the version you run.
+
+<!-- cheats:begin: written by tools\cheat-list.ps1 from the game's help lines. Change the code or tools\cheat-sections.json, not these tables. -->
 
 ### Any layer
 
 | Cheat | What it does |
 |---|---|
-| `coins N` | Adds N coins to the purse |
-| `speed N` | Runs the world's clock N times as fast, 0.25 to 20 |
-| `help` | Lists the cheats |
+| `coins N` | Add N coins to the purse (10k, 2.5m) |
+| `speed N` | Run the world's clock N times as fast (0.25 to 20) |
+| `help` | This list |
 
 ### The Heap
 
 | Cheat | What it does |
 |---|---|
-| `buy H12`, `buy upto H24`, `buy all` | Buys nodes and what they require, free |
-| `dig N` | Sets the pile to N percent dug |
-| `curio ID`, `curio next` | Puts a whole curio into your hands |
-| `key NAME` | Puts a hidden key into your hands: `brass`, `iron`, `silver`, `bone` or `clerks`. `key NAME open` puts it in its chest |
-| `home` | Puts every set's missing pieces into their cases, so every set is home |
+| `buy H12 \| all \| upto H24` | Buy nodes and what they require, free |
+| `dig N` | Set the pile to N percent dug |
+| `curio ID \| next` | A curio into your hands, whole |
+| `key NAME [open]` | A hidden key into your hands (brass, iron, silver, bone, clerks); open puts it in its chest |
+| `home` | Every set's missing pieces into their cases, so every set is home |
 
 ### The Sorting Floor
 
 | Cheat | What it does |
 |---|---|
-| `down` | Climbs down to the Sorting Floor, hatch or no hatch |
-| `up` | Climbs back up to the Intake Hall |
-| `blueprint` | Buys the Blueprint free and stands its whole line up on the Sorting Floor |
-| `tree N` | Owns the first N nodes of the Machines tree, free, research included. `tree` alone owns all 80 |
-| `stoke` | Stokes every boiler on the Sorting Floor |
-| `jam`, `jam ID` | Jams the first line machine that is not jammed, or machine ID |
-| `worked SHARE` | Sets the bank worked to a share of it, 0 to 1 (`0.45` or `45%`), to see the mid and deep bands |
-| `sifted N` | Sets the items sifted in the run. `sifted` alone sets 10m |
-| `flag` | Puts one set piece and one oddment into the bench's trays, as if the Sifters had flagged them |
-| `fragment` | Puts one Map Fragment into the bench's trays. Refused when seven are in the world |
-| `door` | Pins all seven Map Fragments, so the map shows the door in the Annex's south wall |
-| `returnset` | Puts the first set not yet Returned into its case in the Claims Annex, whole and in order |
+| `down` | Climb down to the Sorting Floor, hatch or no hatch |
+| `up` | Climb back up to the Intake Hall |
+| `blueprint` | Buy the Blueprint free and stand its whole line up on the Sorting Floor |
+| `stoke` | Stoke every boiler on the Sorting Floor (not counted as a stoke by hand) |
+| `jam [ID]` | Jam the first line machine that is not jammed (in the order placed), or machine ID |
+| `worked SHARE` | Set the bank worked to a share of it, 0 to 1 (0.45, or 45%), to see the mid and deep bands |
+| `flag` | One set piece (the nearest in the bank) and one oddment into the bench's trays, as if the Sifters had flagged them |
+| `fragment` | Put one Map Fragment into the bench's trays (refused when seven are in the world) |
+| `returnset` | Put the first set not yet Returned into its own case in the Claims Annex, whole and in order |
 | `archivefile` | The Archive machine files the queue's next piece into the Annex now |
-| `research` | Finishes the research at the Research Desk now. Refused when the desk is idle |
-| `night HOURS` | Runs that many hours of night through the floor at once, so the morning card comes up. `night` alone runs 8; at most 168 |
-| `grit N` | Adds N Grit to the group's balance. `grit` alone adds 100 |
-| `resift` | Does the Resift now, with no vote and no minimum |
+| `research` | Finish the research at the Research Desk now (refused when the desk is idle) |
+| `night [HOURS]` | Run HOURS of night (default 8, at most 168) through the floor at once, even with you online, so the morning card comes up |
+| `grit [N]` | Add N Grit to the group's balance (default 100) |
+| `tree [N]` | Own the first N nodes of the Machines tree in file order (all 80 by default), free, research included |
+| `resift` | Do the Resift now, no vote and no minimum |
+| `sifted [N]` | Set the items sifted in the run (default 10m) |
+| `door` | Pin all seven Map Fragments, so the map shows the door in the Annex's south wall, beside the bench |
 
 ### The Mine
 
 | Cheat | What it does |
 |---|---|
-| `bundle mine` | The Mine's door in century 1: the Sorting Floor's spare coins, nothing bought, level 1 empty. Everyone online goes below |
-| `bundle third` | A world in the Mine's third century: its coins, parts, kept nodes and crews, level 1 empty, no Core Samples yet. Everyone online goes below |
-| `below NAME` | Sends one online player to the Mine's Landing, level 1: a late joiner, or one who climbed back up |
-| `levels N` | Opens the Undercroft's levels 1 to N of the century, 1 to 5 |
-| `parts N` | Gives the Mine N parts |
-| `doors home` | Brings every expedition home at once |
-| `research done` | Ends every timer at the Undercroft's research desks and starts the queue's next |
-| `surfaced N` | Adds N items to the Mine's items surfaced, so the run's items rise by N |
-| `collapse` | The Collapse now, with no vote and no minimum |
-| `century N` | Collapses until the Undercroft is in century N, 1 to 3 |
-| `samples N` | Gives the group N Core Samples |
-| `seismograph N` | Sets the Seismograph's shelf to N pieces, 0 to 5 |
+| `levels N` | Open the Undercroft's levels 1 to N of the century (1 to 5) |
+| `bundle mine` | The Mine's door, century 1: the Yard's spare coins, nothing bought, level 1 empty; everyone online goes below |
+| `below NAME` | Send one online player to the Mine's Landing, level 1 (a late joiner, or one who climbed back up) |
+| `bundle third` | A world in the Mine's third century, as the simulator starts it: its coins, parts, kept nodes and crews, level 1 empty (no Core Samples yet); everyone online goes below |
+| `doors home` | Bring every expedition home at once |
+| `research done` | End every timer at the Undercroft's research desks and start the queue's next |
+| `collapse` | The Collapse now, no vote and no minimum |
+| `century N` | Collapse until the Undercroft is in century N (1 to 3) |
+| `samples N` | Give the group N Core Samples |
+| `seismograph N` | Set the Seismograph's shelf to N pieces (0 to 5) |
+| `parts N` | Give the Mine N parts (10k, 2.5m) |
+| `surfaced N` | Add N items to the Mine's items surfaced, so the run's items rise by N |
 
 ### Only in the game's console
 
@@ -345,10 +347,12 @@ These move your own view, so a server's console does not take them.
 
 | Cheat | What it does |
 |---|---|
-| `noclip` | Fly through the pile and the walls, Space up and Ctrl down. Type it again to stop |
-| `tp chute`, `tp desk`, `tp archive`, `tp peak` | Go to that spot in the Intake Hall. Refused on the Sorting Floor |
-| `tp bench`, `tp annex`, `tp map`, `tp research`, `tp bank`, `tp ladder` | Go to that spot on the Sorting Floor. Refused in the hall |
-| `tp yard`, `tp hall` | Down to the Sorting Floor or up to the hall, as `down` and `up` do |
+| `noclip` | Fly through the pile and the walls (Space up, Ctrl down); again to stop |
+| `tp chute \| desk \| archive \| peak` | Go to that spot in the Intake Hall (refused on the Sorting Floor) |
+| `tp bench \| annex \| map \| research \| bank \| ladder` | Go to that spot on the Sorting Floor (refused in the hall) |
+| `tp yard \| hall` | Down to the Sorting Floor or up to the hall (down and up) |
+
+<!-- cheats:end -->
 
 ## New versions and your saves
 
